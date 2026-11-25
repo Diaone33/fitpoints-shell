@@ -60,16 +60,18 @@ uni-app 编译出来的页面是 `render()` 函数，没有模板文件可改。
 
 ```bash
 # 1. 从 APK 抽出资源
-unzip -q app.apk 'assets/apps/__UNI__*/www/*' -d src
+unzip -q base.apk 'assets/apps/__UNI__*/www/*' -d src
 
 # 2. 打补丁（主题 + 功能裁剪 + 注入 relay/back-guard）
-python3 tools/patch_ui.py
+WWW_DIR=src/www python3 tools/patch_ui.py
 
-# 3. 重打包 + 对齐 + 签名
-python3 tools/repack.py
-zipalign -p -f 4 out-unsigned.apk out-aligned.apk
-apksigner sign --ks my.p12 --ks-key-alias me --out signed.apk out-aligned.apk
+# 3. 重打包 + 对齐 + 签名（一步到位）
+BASE_APK=base.apk WWW=src/www OUT=build/signed.apk \
+KS=my.p12 KS_ALIAS=me KS_PASS=pass \
+bash tools/build_shell.sh
 ```
+
+`build_shell.sh` 支持 `ADB=1`：打包后自动 `adb install` + 截图，方便真机迭代。
 
 改包名（和原版共存）：
 
