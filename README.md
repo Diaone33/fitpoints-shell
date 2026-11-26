@@ -54,6 +54,12 @@ uni-app 编译出来的页面是 `render()` 函数，没有模板文件可改。
 | `tools/build_shell.sh` | 改完 shell 后一键：打包 → 签名 → 装机 → 截图 |
 | `tools/axml_rename.py` | 改包名：直接改二进制 `AndroidManifest.xml` 的字符串池 |
 
+## 版本与安装包
+
+17 个里程碑版本的 APK 与逐版变更说明见 **[`releases/CHANGELOG.md`](releases/CHANGELOG.md)**，安装包在 `releases/vNN-*/` 下。
+
+所有包用同一把自签证书签名（`C=CN, O=rsnet, OU=IT, CN=rsnet`），可互相覆盖；只有 `v17-rename-pkg` 的包名是 `cn.fxck.fit.fitpoints`，可与官方版共存。
+
 ## 构建
 
 需要：Python 3、`zipalign`、`apksigner`（`apt install zipalign apksigner`）、一份你自己的 keystore。
